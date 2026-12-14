@@ -97,6 +97,12 @@ const MsgIcon = () => (
   </svg>
 )
 
+const TicketIcon = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a2 2 0 0 0 0 4v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2 2 0 0 0 0-4z" />
+  </svg>
+)
+
 function AvatarPicker({ value, name, onChange, label, uploadLabel }) {
   const onFile = async e => {
     const file = e.target.files?.[0]
@@ -617,8 +623,8 @@ export default function App() {
         <div className="top-right">
           {isAuthed && (
             <>
-              <button type="button" className="icon-btn" onClick={openBookingsModal}>
-                <span className="lbl">{t.bookings}</span>
+              <button type="button" className="icon-btn" onClick={openBookingsModal} aria-label={t.bookings} title={t.bookings}>
+                <TicketIcon /><span className="lbl">{t.bookings}</span>
                 {bookings.some(b => b.tripOwnerId === ownerId && b.status === 'pending') && <span className="badge-dot">•</span>}
               </button>
               <button type="button" className="icon-btn" onClick={openInbox} aria-label={t.inbox}>
@@ -674,7 +680,7 @@ export default function App() {
         </div>
       </header>
 
-      <section className="hero" style={{ backgroundImage: 'linear-gradient(180deg,rgba(248,248,245,.34),#f8f8f5),url(/img/hero.jpg)' }}>
+      <section className="hero" style={{ backgroundImage: 'linear-gradient(180deg,rgba(248,248,245,.52),#f8f8f5),url(/img/hero.jpg)' }}>
         <h1>{t.hero}</h1><p>{t.sub}</p>
         <div className="card search">
           <label>{t.from}{sel(q.from, e => setQ({ ...q, from: e.target.value }), '—')}</label>
@@ -682,6 +688,11 @@ export default function App() {
           <label>{t.to}{sel(q.to, e => setQ({ ...q, to: e.target.value }), '—')}</label>
           <label>{t.date}<input type="date" value={q.date} onChange={e => setQ({ ...q, date: e.target.value })} /></label>
           <a className="btn" href="#trips">{t.search}</a>
+        </div>
+        <div className="hero-offer-row">
+          <button type="button" className="hero-offer-btn" onClick={() => { setTab('offer'); openPost() }}>
+            <CarIcon /><span>{t.offerCta}</span>
+          </button>
         </div>
       </section>
 
@@ -746,20 +757,30 @@ export default function App() {
           return (
             <article className={`card trip${x.type === 'demand' ? ' is-demand' : ''}${isFull ? ' trip-full' : ''}`} key={x.id}>
               <div className="trip-top">
-                <span className="trip-schedule">
-                  <span>{x.date}</span>
-                  {x.time && <><span className="meta-dot">·</span><span>{x.time}</span></>}
-                </span>
-                {isFull ? <span className="full-badge">{t.full}</span> : <span className="trip-price">{x.price} MAD</span>}
+                <div className="trip-when">
+                  {x.time && <span className="trip-time">{x.time}</span>}
+                  <span className="trip-date">{x.date}</span>
+                </div>
+                <div className="trip-top-right">
+                  {isFull ? (
+                    <span className="full-badge">{t.full}</span>
+                  ) : (
+                    <>
+                      <span className="trip-seats">{x.seats} {t.seatsLeft}</span>
+                      <span className="trip-price">{x.price} MAD</span>
+                    </>
+                  )}
+                </div>
               </div>
               <div className="route-track" aria-label={`${x.from} → ${x.to}`}>
                 <div className="route-stop"><span>{x.from}</span></div>
                 <div className="route-stop dest"><span>{x.to}</span></div>
               </div>
-              <div className="trip-chips">
-                <span className="trip-chip">{x.seats} {t.seatsLeft}</span>
-                {x.car && x.type === 'offer' && <span className="trip-chip neutral">{x.car}</span>}
-              </div>
+              {x.car && x.type === 'offer' && (
+                <div className="trip-chips">
+                  <span className="trip-chip neutral">{x.car}</span>
+                </div>
+              )}
               {x.notes && <p className="trip-notes">{x.notes}</p>}
               <div className="who-row">
                 <button

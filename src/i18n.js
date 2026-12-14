@@ -1,6 +1,7 @@
 export const T = {
   en: {
-    dir:'ltr', offers:'Offers', demands:'Demands', hero:'Your next adventure awaits', sub:'Share the road across Morocco.',
+    dir:'ltr', offers:'Offers', demands:'Demands', hero:'Find a ride. Or offer one.', sub:'Intercity carpooling across Morocco — fast, affordable, trusted.',
+    offerCta:'Driving somewhere? Offer seats',
     from:'From', to:'To', date:'Date', time:'Time', seats:'Seats', search:'Search', post:'Post',
     postOffer:'Post an offer', postDemand:'Post a demand', editTrip:'Edit trip',
     price:'Price (MAD)', name:'Your name', phone:'Phone / WhatsApp', publish:'Publish', save:'Save changes', cancel:'Cancel', none:'No trips found.',
@@ -53,7 +54,8 @@ export const T = {
     demoBadge:'Local mode', liveBadge:'Live DB'
   },
   fr: {
-    dir:'ltr', offers:'Offres', demands:'Demandes', hero:"Ta prochaine aventure t'attend", sub:'Partage la route à travers le Maroc.',
+    dir:'ltr', offers:'Offres', demands:'Demandes', hero:'Trouve un trajet. Ou propose le tien.', sub:'Covoiturage interurbain au Maroc — simple, économique et fiable.',
+    offerCta:'Tu conduis ? Propose des places',
     from:'Départ', to:'Destination', date:'Date', time:'Heure', seats:'Places', search:'Rechercher', post:'Publier',
     postOffer:'Publier une offre', postDemand:'Publier une demande', editTrip:'Modifier le trajet',
     price:'Prix (MAD)', name:'Ton nom', phone:'Téléphone / WhatsApp', publish:'Publier', save:'Enregistrer', cancel:'Annuler', none:'Aucun trajet trouvé.',
@@ -106,7 +108,8 @@ export const T = {
     demoBadge:'Mode local', liveBadge:'BDD en ligne'
   },
   ar: {
-    dir:'rtl', offers:'عروض', demands:'طلبات', hero:'مغامرتك القادمة في انتظارك', sub:'شارك الطريق عبر المغرب.',
+    dir:'rtl', offers:'عروض', demands:'طلبات', hero:'ابحث عن رحلة. أو شارك سيارتك.', sub:'تنقل مشترك بين المدن المغربية — سريع، اقتصادي وموثوق.',
+    offerCta:'هل تسافر بسيارتك؟ اعرض مقاعدك',
     from:'من', to:'إلى', date:'التاريخ', time:'الوقت', seats:'المقاعد', search:'بحث', post:'نشر',
     postOffer:'انشر عرضاً', postDemand:'انشر طلباً', editTrip:'تعديل الرحلة',
     price:'الثمن (درهم)', name:'اسمك', phone:'الهاتف / واتساب', publish:'نشر', save:'حفظ التغييرات', cancel:'إلغاء', none:'لا توجد رحلات.',
